@@ -1,0 +1,17 @@
+flowchart TB
+    subgraph FWD["Forward proxy: δουλεύει για τους clients"]
+        direction LR
+        c1[laptop] --> FP{{forward proxy}}
+        c2[PC] --> FP
+        c3[κινητό] --> FP
+        FP --> i1[site A]
+        FP --> i2[site B]
+    end
+    subgraph REV["Reverse proxy: δουλεύει για τους servers"]
+        direction LR
+        u1[client] --> RP{{reverse proxy}}
+        u2[client] --> RP
+        RP --> s1[app server 1]
+        RP --> s2[app server 2]
+        RP --> s3[(βάση / cache)]
+    end

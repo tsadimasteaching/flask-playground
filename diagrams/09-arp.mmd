@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant PC1 as PC1 10.1.1.1 (MAC AAA)
+    participant SW as Switch
+    participant PC2 as PC2 10.1.1.2 (MAC BBB)
+    participant PC3 as PC3 10.1.1.3 (MAC CCC)
+    PC1->>SW: ARP broadcast - Ποιος έχει την 10.1.1.3;
+    SW->>PC2: (broadcast)
+    SW->>PC3: (broadcast)
+    Note over PC2: δεν είναι δική μου, αγνοώ
+    PC3-->>PC1: ARP reply - Η 10.1.1.3 είναι στη MAC CCC
+    Note over PC1: την κρατά στον πίνακα ARP (cache)
+    PC1->>PC3: τα πακέτα πάνε πλέον στη MAC CCC

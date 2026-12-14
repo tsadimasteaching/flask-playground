@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URI, URL, URN</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #fdfcfa;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #c8470d;
+      --font-sans:     'Noto Sans', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'Noto Sans Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 640px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Nested · URI</p>
+    <h1>URI, URL, URN</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 640 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="10-uri-url-urn-title 10-uri-url-urn-desc">
+        <title id="10-uri-url-urn-title">URI, URL και URN</title>
+        <desc id="10-uri-url-urn-desc">Το URI είναι το γενικό αναγνωριστικό ενός πόρου· περιέχει το URN, που τον ονομάζει σε ένα namespace, και το URL, που λέει πού είναι και πώς τον παίρνουμε.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+        <rect x="40" y="136" width="560" height="448" rx="8" fill="#f3f0ec" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="72" y="176" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">URI</text>
+        <text x="112" y="175" fill="#4f5d75" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="start">Uniform Resource Identifier</text>
+        <text x="72" y="206" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">αναγνωρίζει έναν πόρο</text>
+        <rect x="72" y="232" width="496" height="136" rx="6" fill="#fdfcfa"/>
+<rect x="72" y="232" width="496" height="136" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="96" y="268" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">URN</text>
+        <text x="140" y="267" fill="#4f5d75" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="start">Uniform Resource Name</text>
+        <text x="96" y="300" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">αναγνωρίζει με <tspan font-weight="600">όνομα</tspan>, σε ένα namespace</text>
+        <rect x="96" y="320" width="188" height="28" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.20)" stroke-width="0.8"/>
+        <text x="108" y="339" fill="#2d3142" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="start">urn:isbn:0-486-27557-4</text>
+        <rect x="72" y="408" width="496" height="136" rx="6" fill="#fdfcfa"/>
+<rect x="72" y="408" width="496" height="136" rx="6" fill="rgba(232,89,12,0.10)" stroke="#c8470d" stroke-width="1"/>
+        <text x="96" y="444" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="start">URL</text>
+        <text x="140" y="443" fill="#4f5d75" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="start">Uniform Resource Locator</text>
+        <text x="96" y="476" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="400" text-anchor="start">λέει και <tspan font-weight="600">πού</tspan> είναι και <tspan font-weight="600">πώς</tspan> τον παίρνουμε</text>
+        <rect x="96" y="496" width="232" height="28" rx="4" fill="#ffffff" stroke="rgba(45,49,66,0.20)" stroke-width="0.8"/>
+        <text x="108" y="515" fill="#2d3142" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="start">https://www.hua.gr/index.php</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

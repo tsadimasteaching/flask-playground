@@ -1,0 +1,12 @@
+flowchart TB
+    subgraph WEB["Το Web"]
+        direction LR
+        HTML[HTML] ~~~ CSS[CSS] ~~~ JS[JavaScript] ~~~ API[Web APIs]
+    end
+    WEB --> HTTP["<b>HTTP</b>"]
+    HTTP --> TLS["TLS (για HTTPS)"]
+    TLS --> TCP[TCP]
+    HTTP -.->|χωρίς TLS| TCP
+    HTTP -.->|πρώτα| DNS["DNS (πάνω από UDP)"]
+    TCP --> IP[IP]
+    DNS --> IP

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flask και οι βιβλιοθήκες του</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #fdfcfa;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-accent: #c8470d;
+      --font-sans: 'Noto Sans', system-ui, sans-serif;
+      --font-serif: 'Noto Serif', serif;
+      --font-mono: 'Noto Sans Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 536px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Tree · Flask</p>
+    <h1>Flask και οι βιβλιοθήκες του</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 536 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="24-flask-title 24-flask-desc">
+        <title id="24-flask-title">Από τι αποτελείται το Flask</title>
+        <desc id="24-flask-desc">Η εφαρμογή μας χρησιμοποιεί το Flask, που βασίζεται στα Werkzeug (WSGI, routing, request/response), Jinja2 (templates) και click (η εντολή flask), και προαιρετικά extensions όπως Flask-WTF και Bootstrap-Flask που επεκτείνουν το Flask.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+        <path d="M 148 128 L 148 280" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 248 96 L 372 96 A 8 8 0 0 1 380 104 L 380 172" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path d="M 380 236 L 380 304 A 8 8 0 0 1 372 312 L 248 312" fill="none" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <path d="M 104 344 L 104 424 A 8 8 0 0 0 112 432 L 128 432" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 88 344 L 88 520 A 8 8 0 0 0 96 528 L 128 528" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <path d="M 72 344 L 72 616 A 8 8 0 0 0 80 624 L 128 624" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="48" y="64" width="200" height="64" rx="6" fill="#fdfcfa"/><rect x="48" y="64" width="200" height="64" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="148" y="102" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">η εφαρμογή μας</text>
+        <rect x="256" y="172" width="248" height="64" rx="6" fill="#fdfcfa"/><rect x="256" y="172" width="248" height="64" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <text x="380" y="200" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">extensions</text>
+        <text x="380" y="220" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="middle">Flask-WTF, Bootstrap-Flask, ...</text>
+        <rect x="48" y="280" width="200" height="64" rx="6" fill="#fdfcfa"/><rect x="48" y="280" width="200" height="64" rx="6" fill="rgba(232,89,12,0.10)" stroke="#c8470d" stroke-width="1"/>
+        <text x="148" y="318" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#c8470d" text-anchor="middle">Flask</text>
+        <rect x="128" y="400" width="376" height="64" rx="6" fill="#fdfcfa"/><rect x="128" y="400" width="376" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="144" y="428" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="start">Werkzeug</text>
+        <text x="144" y="448" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="start">WSGI, routing, request/response</text>
+        <rect x="128" y="496" width="376" height="64" rx="6" fill="#fdfcfa"/><rect x="128" y="496" width="376" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="144" y="524" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="start">Jinja2</text>
+        <text x="144" y="544" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="start">templates</text>
+        <rect x="128" y="592" width="376" height="64" rx="6" fill="#fdfcfa"/><rect x="128" y="592" width="376" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="144" y="620" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="start">click</text>
+        <text x="144" y="640" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#5a6580" text-anchor="start">η εντολή flask</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

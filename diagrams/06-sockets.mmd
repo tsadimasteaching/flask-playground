@@ -1,0 +1,16 @@
+sequenceDiagram
+    participant S as Server process
+    participant C as Client process
+    Note over S: socket()
+    Note over S: bind() σε IP και port
+    Note over S: listen()
+    Note over S: accept() περιμένει...
+    Note over C: socket()
+    C->>S: connect() (TCP three-way handshake)
+    Note over S: accept() επιστρέφει νέο socket για αυτόν τον client
+    C->>S: write() / send() το request
+    Note over S: read() / recv()
+    S->>C: write() / send() το response
+    Note over C: read() / recv()
+    C-->>S: close()
+    Note over S: close()

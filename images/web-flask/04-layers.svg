@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="448" height="720" viewBox="0 0 448 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="04-layers-title 04-layers-desc" id="d-04-layers-root">
+        <title id="04-layers-title">Επίπεδα TCP/IP και encapsulation</title>
+        <desc id="04-layers-desc">Τα τέσσερα επίπεδα του TCP/IP με τα αντίστοιχα επίπεδα OSI και πρωτόκολλα· κατεβαίνοντας, κάθε επίπεδο προσθέτει το δικό του header και τα δεδομένα γίνονται segment, packet, frame και τελικά bits στο δίκτυο.</desc>
+        <defs>
+      <style>#d-04-layers-root { --color-paper:   #fdfcfa;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #c8470d;
+      --font-sans:     'Noto Sans', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'Noto Sans Mono', ui-monospace, monospace; }
+      #d-04-layers-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d-04-layers-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-04-layers-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="d-04-layers-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="d-04-layers-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="d-04-layers-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+<line x1="72" y1="144" x2="72" y2="184" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#d-04-layers-arrow)"/>
+<rect x="80" y="156" width="68" height="16" rx="2" fill="#fdfcfa"/>
+<text x="86" y="168" fill="#2d3142" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">SEGMENT</text>
+<line x1="72" y1="288" x2="72" y2="328" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#d-04-layers-arrow)"/>
+<rect x="80" y="300" width="60" height="16" rx="2" fill="#fdfcfa"/>
+<text x="86" y="312" fill="#2d3142" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">PACKET</text>
+<line x1="72" y1="432" x2="72" y2="472" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#d-04-layers-arrow)"/>
+<rect x="80" y="444" width="52" height="16" rx="2" fill="#fdfcfa"/>
+<text x="86" y="456" fill="#2d3142" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">FRAME</text>
+<line x1="72" y1="576" x2="72" y2="616" stroke="#4f5d75" stroke-width="1.4" marker-end="url(#d-04-layers-arrow)"/>
+<rect x="80" y="588" width="44" height="16" rx="2" fill="#fdfcfa"/>
+<text x="86" y="600" fill="#2d3142" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start" letter-spacing="0.06em">BITS</text>
+<rect x="32" y="40" width="384" height="104" rx="6" fill="#fdfcfa"/>
+<rect x="32" y="40" width="384" height="104" rx="6" fill="#e8590c" stroke="#c8470d" stroke-width="1.2" fill-opacity="0.10"/>
+<text x="48" y="68" fill="#2d3142" font-size="16" font-weight="600" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="start">Application</text>
+<text x="48" y="90" fill="#5a6580" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="start" font-style="italic">OSI: 7 Application, 6 Presentation, 5 Session</text>
+<text x="48" y="110" fill="#2d3142" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start">HTTP, HTTPS, DNS, SSH, SMTP, FTP</text>
+<rect x="32" y="184" width="384" height="104" rx="6" fill="#fdfcfa"/>
+<rect x="32" y="184" width="384" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="48" y="212" fill="#2d3142" font-size="16" font-weight="600" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="start">Transport</text>
+<text x="48" y="234" fill="#5a6580" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="start" font-style="italic">OSI: 4 Transport</text>
+<text x="48" y="254" fill="#2d3142" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start">TCP, UDP</text>
+<text x="48" y="274" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start">+ header TCP με ports</text>
+<rect x="32" y="328" width="384" height="104" rx="6" fill="#fdfcfa"/>
+<rect x="32" y="328" width="384" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="48" y="356" fill="#2d3142" font-size="16" font-weight="600" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="start">Internet</text>
+<text x="48" y="378" fill="#5a6580" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="start" font-style="italic">OSI: 3 Network</text>
+<text x="48" y="398" fill="#2d3142" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start">IP, ICMP</text>
+<text x="48" y="418" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start">+ header IP με διευθύνσεις IP</text>
+<rect x="32" y="472" width="384" height="104" rx="6" fill="#fdfcfa"/>
+<rect x="32" y="472" width="384" height="104" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="48" y="500" fill="#2d3142" font-size="16" font-weight="600" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="start">Network Access</text>
+<text x="48" y="522" fill="#5a6580" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="start" font-style="italic">OSI: 2 Data Link, 1 Physical</text>
+<text x="48" y="542" fill="#2d3142" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start">Ethernet, Wi-Fi, 4G/5G, ARP</text>
+<text x="48" y="562" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="start">+ header με διευθύνσεις MAC</text>
+<rect x="32" y="616" width="384" height="64" rx="6" fill="#fdfcfa"/>
+<rect x="32" y="616" width="384" height="64" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+<text x="224" y="644" fill="#2d3142" font-size="16" font-weight="600" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">δίκτυο</text>
+<text x="224" y="664" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">στο καλώδιο ή στον αέρα</text>
+      </svg>

@@ -1,0 +1,12 @@
+flowchart TB
+    U["URL<br/>http://www.cdk5.net:8888/WebExamples/earth.html"]
+    U -->|DNS lookup| IP["IP<br/>55.55.55.55"]
+    U --> PORT["port<br/>8888"]
+    U --> PATH["path<br/>WebExamples/earth.html"]
+    IP -->|ARP / δρομολόγηση| MAC["network address<br/>2:60:8c:2:b0:5a"]
+    MAC --> SOCK
+    PORT --> SOCK
+    subgraph WS["Web server"]
+        SOCK(["socket που ακούει στη 8888"]) --> FILE[["αρχείο earth.html"]]
+    end
+    PATH --> FILE

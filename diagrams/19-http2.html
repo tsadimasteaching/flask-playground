@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HTTP/2: πολλά streams σε μία σύνδεση</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #fdfcfa;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-accent: #c8470d;
+      --font-sans: 'Noto Sans', system-ui, sans-serif;
+      --font-serif: 'Noto Serif', serif;
+      --font-mono: 'Noto Sans Mono', ui-monospace, monospace;
+    }
+    body { font-family: var(--font-sans); background: var(--color-paper); color: var(--color-ink);
+      min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em;
+      text-transform: uppercase; color: var(--color-muted); margin-bottom: 0.5rem; }
+    h1 { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400;
+      letter-spacing: -0.02em; line-height: 1.15; color: var(--color-ink); margin-bottom: 1.5rem; }
+    svg { width: 100%; min-width: 664px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Sequence · HTTP/1.1 vs HTTP/2</p>
+    <h1>HTTP/2: πολλά streams σε μία σύνδεση</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 664 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="19-http2-title 19-http2-desc">
+        <title id="19-http2-title">HTTP/1.1 έναντι HTTP/2: συνδέσεις και streams</title>
+        <desc id="19-http2-desc">Στο HTTP/1.1 ο browser ανοίγει τρεις συνδέσεις, μία για κάθε request, ενώ στο HTTP/2 τα frames HEADERS και DATA τριών streams μοιράζονται μία σύνδεση και τα DATA του stream 1 έρχονται σε δύο κομμάτια.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+        <text x="144" y="108" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="14" font-weight="600" fill="#2d3142" text-anchor="start">HTTP/1.1</text>
+        <text x="144" y="130" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#5a6580" text-anchor="start">ένα request τη φορά ανά σύνδεση,</text>
+        <text x="144" y="148" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#5a6580" text-anchor="start">οπότε ο browser ανοίγει πολλές</text>
+        <rect x="128" y="168" width="408" height="48" rx="2" fill="#f3f0ec" stroke="#bfc0c0" stroke-width="1"/>
+        <text x="144" y="197" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="start">σύνδεση 1</text>
+        <polygon points="236,176 362,176 372,192 362,208 236,208" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/><text x="299" y="197" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2e5aa8" text-anchor="middle">GET /jquery.js</text>
+        <polygon points="402,176 496,176 496,208 402,208 392,192" fill="#ffffff" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/><text x="449" y="197" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2d3142" text-anchor="middle">jquery.js</text>
+        <rect x="128" y="240" width="408" height="48" rx="2" fill="#f3f0ec" stroke="#bfc0c0" stroke-width="1"/>
+        <text x="144" y="269" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="start">σύνδεση 2</text>
+        <polygon points="236,248 362,248 372,264 362,280 236,280" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/><text x="299" y="269" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2e5aa8" text-anchor="middle">GET /style.css</text>
+        <polygon points="402,248 496,248 496,280 402,280 392,264" fill="#ffffff" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/><text x="449" y="269" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2d3142" text-anchor="middle">style.css</text>
+        <rect x="128" y="312" width="408" height="48" rx="2" fill="#f3f0ec" stroke="#bfc0c0" stroke-width="1"/>
+        <text x="144" y="341" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="start">σύνδεση 3</text>
+        <polygon points="236,320 362,320 372,336 362,352 236,352" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/><text x="299" y="341" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2e5aa8" text-anchor="middle">GET /image.png</text>
+        <polygon points="402,320 496,320 496,352 402,352 392,336" fill="#ffffff" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/><text x="449" y="341" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2d3142" text-anchor="middle">image.png</text>
+        <line x1="144" y1="400" x2="520" y2="400" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+        <text x="144" y="440" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="14" font-weight="600" fill="#2d3142" text-anchor="start">HTTP/2</text>
+        <text x="144" y="462" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#5a6580" text-anchor="start">μία σύνδεση, πολλά streams ταυτόχρονα</text>
+        <rect x="128" y="484" width="408" height="112" rx="2" fill="#f3f0ec" stroke="#bfc0c0" stroke-width="1"/>
+        <polygon points="172,500 258,500 268,516 258,532 172,532" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/><text x="215" y="521" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2e5aa8" text-anchor="middle">HEADERS 1</text>
+        <polygon points="284,500 370,500 380,516 370,532 284,532" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/><text x="327" y="521" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2e5aa8" text-anchor="middle">HEADERS 3</text>
+        <polygon points="396,500 482,500 492,516 482,532 396,532" fill="#ffffff" stroke="#2e5aa8" stroke-width="1"/><text x="439" y="521" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2e5aa8" text-anchor="middle">HEADERS 5</text>
+        <polygon points="158,548 232,548 232,580 158,580 148,564" fill="#ffffff" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/><text x="195" y="569" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2d3142" text-anchor="middle">DATA 3</text>
+        <polygon points="254,548 328,548 328,580 254,580 244,564" fill="rgba(232,89,12,0.10)" stroke="#c8470d" stroke-width="1"/><text x="291" y="569" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#c8470d" text-anchor="middle">DATA 1</text>
+        <polygon points="350,548 424,548 424,580 350,580 340,564" fill="#ffffff" stroke="#4f5d75" stroke-width="1" stroke-dasharray="4,3"/><text x="387" y="569" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2d3142" text-anchor="middle">DATA 5</text>
+        <polygon points="446,548 520,548 520,580 446,580 436,564" fill="rgba(232,89,12,0.10)" stroke="#c8470d" stroke-width="1"/><text x="483" y="569" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#c8470d" text-anchor="middle">DATA 1</text>
+        <text x="144" y="628" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="start">stream 1 = GET /jquery.js (σε 2 DATA)</text>
+        <text x="144" y="648" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="start">stream 3 = GET /style.css</text>
+        <text x="144" y="668" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="start">stream 5 = GET /image.png</text>
+        <rect x="32" y="32" width="96" height="656" rx="6" fill="#fdfcfa"/><rect x="32" y="32" width="96" height="656" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="80" y="68" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">Browser</text>
+        <rect x="536" y="32" width="96" height="656" rx="6" fill="#fdfcfa"/><rect x="536" y="32" width="96" height="656" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="584" y="68" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">Server</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

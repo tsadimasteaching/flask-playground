@@ -1,0 +1,9 @@
+flowchart TB
+    A["<b>Application</b> (TCP/IP)<br/><i>OSI: 7 Application, 6 Presentation, 5 Session</i><br/>HTTP, HTTPS, DNS, SSH, SMTP, FTP"]
+    T["<b>Transport</b><br/><i>OSI: 4 Transport</i><br/>TCP, UDP"]
+    I["<b>Internet</b><br/><i>OSI: 3 Network</i><br/>IP, ICMP"]
+    N["<b>Network Access</b><br/><i>OSI: 2 Data Link, 1 Physical</i><br/>Ethernet, Wi-Fi, 4G/5G, ARP"]
+    A -->|"+ header TCP με ports = segment"| T
+    T -->|"+ header IP με διευθύνσεις IP = packet"| I
+    I -->|"+ header με διευθύνσεις MAC = frame"| N
+    N -->|bits στο καλώδιο ή στον αέρα| W(("δίκτυο"))

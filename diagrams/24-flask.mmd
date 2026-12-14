@@ -1,0 +1,7 @@
+flowchart TB
+    APP["η εφαρμογή μας"] --> F[Flask]
+    F --> W["Werkzeug<br/>WSGI, routing, request/response"]
+    F --> J["Jinja2<br/>templates"]
+    F --> C["click<br/>η εντολή flask"]
+    APP -.-> EXT["extensions<br/>Flask-WTF, Bootstrap-Flask, ..."]
+    EXT -.-> F

@@ -1,0 +1,16 @@
+flowchart LR
+    subgraph N1["Δίκτυο σπιτιού"]
+        L1[laptop] --- R1((router))
+        P1[κινητό] --- R1
+    end
+    subgraph N2["Δίκτυο πανεπιστημίου"]
+        L2[PC εργαστηρίου] --- R2((router))
+        S2[server] --- R2
+    end
+    subgraph N3["Data center"]
+        S3[web server] --- R3((router))
+        D3[(βάση)] --- R3
+    end
+    R1 <-->|ISP| R2
+    R2 <-->|οπτική ίνα| R3
+    R1 <-->|ISP| R3

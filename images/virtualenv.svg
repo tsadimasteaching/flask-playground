@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" width="1000" height="520" font-family="Segoe UI, Helvetica, Arial, sans-serif" font-size="14">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#4b5563"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1000" height="520" rx="12" fill="#ffffff"/>
+
+  <!-- ============ LEFT: without venv ============ -->
+  <text x="197" y="45" text-anchor="middle" font-size="18" font-weight="700" fill="#b91c1c">Χωρίς virtual environment</text>
+
+  <rect x="30"  y="70" width="105" height="52" rx="6" fill="#fef3c7" stroke="#b45309"/>
+  <text x="82"  y="92" text-anchor="middle" font-weight="700" fill="#78350f">Project A</text>
+  <text x="82"  y="111" text-anchor="middle" font-size="12" fill="#78350f">θέλει Flask 2.2</text>
+
+  <rect x="145" y="70" width="105" height="52" rx="6" fill="#dbeafe" stroke="#1d4ed8"/>
+  <text x="197" y="92" text-anchor="middle" font-weight="700" fill="#1e3a8a">Project B</text>
+  <text x="197" y="111" text-anchor="middle" font-size="12" fill="#1e3a8a">θέλει Flask 3.1</text>
+
+  <rect x="260" y="70" width="105" height="52" rx="6" fill="#dcfce7" stroke="#15803d"/>
+  <text x="312" y="92" text-anchor="middle" font-weight="700" fill="#14532d">Project C</text>
+  <text x="312" y="111" text-anchor="middle" font-size="12" fill="#14532d">θέλει pandas</text>
+
+  <line x1="82"  y1="122" x2="82"  y2="190" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="197" y1="122" x2="197" y2="190" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="312" y1="122" x2="312" y2="190" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <rect x="30" y="192" width="335" height="192" rx="8" fill="#f3f4f6" stroke="#6b7280"/>
+  <text x="197" y="216" text-anchor="middle" font-weight="700" fill="#111827">Python 3.12 του συστήματος</text>
+  <rect x="45" y="228" width="305" height="142" rx="6" fill="#ffffff" stroke="#9ca3af" stroke-dasharray="4 3"/>
+  <text x="58" y="250" font-size="12" fill="#6b7280">site-packages (κοινό για όλους)</text>
+  <text x="58" y="276" fill="#15803d">✓ Flask 3.1  (εγκαταστάθηκε για το B)</text>
+  <text x="58" y="302" fill="#b91c1c"><tspan text-decoration="line-through">Flask 2.2</tspan>  ✗ αντικαταστάθηκε: το A χάλασε</text>
+  <text x="58" y="328" fill="#374151">pandas 2.2, numpy 2.1</text>
+  <text x="58" y="354" fill="#374151">+ πακέτα του ίδιου του λειτουργικού</text>
+
+  <text x="30" y="420" fill="#b91c1c">✗ Μία μόνο έκδοση από κάθε πακέτο, για όλους</text>
+  <text x="30" y="446" fill="#b91c1c">✗ Το A θέλει Python 3.10: όλοι τρέχουν με την 3.12</text>
+  <text x="30" y="472" fill="#b91c1c">✗ Θέλει sudo και μπορεί να χαλάσει το σύστημα</text>
+
+  <!-- divider -->
+  <line x1="390" y1="25" x2="390" y2="495" stroke="#d1d5db" stroke-width="1.5"/>
+
+  <!-- ============ RIGHT: with venvs ============ -->
+  <text x="690" y="45" text-anchor="middle" font-size="18" font-weight="700" fill="#15803d">Με virtual environments</text>
+
+  <!-- Project A -->
+  <rect x="410" y="70" width="180" height="232" rx="8" fill="#fffbeb" stroke="#b45309"/>
+  <text x="500" y="93" text-anchor="middle" font-weight="700" fill="#78350f">Project A</text>
+  <rect x="422" y="105" width="156" height="185" rx="6" fill="#fef3c7" stroke="#b45309" stroke-dasharray="4 3"/>
+  <text x="434" y="127" font-weight="700" font-family="Consolas, monospace" fill="#78350f">.venv/</text>
+  <text x="434" y="152" fill="#78350f">python → <tspan font-weight="700">3.10</tspan></text>
+  <text x="434" y="177" font-size="12" fill="#92400e">site-packages:</text>
+  <text x="434" y="200" fill="#78350f">Flask 2.2.2</text>
+  <text x="434" y="222" fill="#78350f">Werkzeug 2.2.2</text>
+  <text x="434" y="244" fill="#78350f">Jinja2 3.1.2</text>
+
+  <!-- Project B -->
+  <rect x="600" y="70" width="180" height="232" rx="8" fill="#eff6ff" stroke="#1d4ed8"/>
+  <text x="690" y="93" text-anchor="middle" font-weight="700" fill="#1e3a8a">Project B</text>
+  <rect x="612" y="105" width="156" height="185" rx="6" fill="#dbeafe" stroke="#1d4ed8" stroke-dasharray="4 3"/>
+  <text x="624" y="127" font-weight="700" font-family="Consolas, monospace" fill="#1e3a8a">.venv/</text>
+  <text x="624" y="152" fill="#1e3a8a">python → <tspan font-weight="700">3.12</tspan></text>
+  <text x="624" y="177" font-size="12" fill="#1e40af">site-packages:</text>
+  <text x="624" y="200" fill="#1e3a8a">Flask 3.1</text>
+  <text x="624" y="222" fill="#1e3a8a">Werkzeug 3.1</text>
+  <text x="624" y="244" fill="#1e3a8a">PyMySQL 1.1</text>
+  <text x="624" y="266" fill="#1e3a8a">python-dotenv 1.0</text>
+
+  <!-- Project C -->
+  <rect x="790" y="70" width="180" height="232" rx="8" fill="#f0fdf4" stroke="#15803d"/>
+  <text x="880" y="93" text-anchor="middle" font-weight="700" fill="#14532d">Project C</text>
+  <rect x="802" y="105" width="156" height="185" rx="6" fill="#dcfce7" stroke="#15803d" stroke-dasharray="4 3"/>
+  <text x="814" y="127" font-weight="700" font-family="Consolas, monospace" fill="#14532d">.venv/</text>
+  <text x="814" y="152" fill="#14532d">python → <tspan font-weight="700">3.12</tspan></text>
+  <text x="814" y="177" font-size="12" fill="#166534">site-packages:</text>
+  <text x="814" y="200" fill="#14532d">pandas 2.2</text>
+  <text x="814" y="222" fill="#14532d">numpy 2.1</text>
+
+  <!-- arrows to base interpreters -->
+  <line x1="500" y1="302" x2="500" y2="356" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="690" y1="302" x2="690" y2="356" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="880" y1="302" x2="880" y2="356" stroke="#4b5563" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <text x="508" y="334" font-size="11" fill="#6b7280">φτιάχτηκε με</text>
+  <text x="698" y="334" font-size="11" fill="#6b7280">φτιάχτηκε με</text>
+  <text x="888" y="334" font-size="11" fill="#6b7280">φτιάχτηκε με</text>
+
+  <!-- base interpreters -->
+  <rect x="410" y="358" width="180" height="50" rx="8" fill="#f3f4f6" stroke="#6b7280"/>
+  <text x="500" y="379" text-anchor="middle" font-weight="700" fill="#111827">Python 3.10</text>
+  <text x="500" y="397" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#4b5563">/usr/bin/python3.10</text>
+
+  <rect x="600" y="358" width="370" height="50" rx="8" fill="#f3f4f6" stroke="#6b7280"/>
+  <text x="785" y="379" text-anchor="middle" font-weight="700" fill="#111827">Python 3.12</text>
+  <text x="785" y="397" text-anchor="middle" font-size="11" font-family="Consolas, monospace" fill="#4b5563">/usr/bin/python3.12</text>
+
+  <text x="410" y="446" fill="#15803d">✓ Κάθε project με τις δικές του εκδόσεις πακέτων</text>
+  <text x="410" y="472" fill="#15803d">✓ Κάθε venv με όποια από τις εγκατεστημένες Python θέλει</text>
+  <text x="410" y="498" fill="#15803d">✓ Χωρίς sudo· σβήνεται και ξαναφτιάχνεται σε δευτερόλεπτα</text>
+</svg>

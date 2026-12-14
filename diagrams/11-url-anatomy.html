@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ανατομία ενός URL</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #fdfcfa;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #c8470d;
+      --font-sans:     'Noto Sans', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'Noto Sans Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1152px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Anatomy · URL</p>
+    <h1>Ανατομία ενός URL</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1152 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="11-url-anatomy-title 11-url-anatomy-desc">
+        <title id="11-url-anatomy-title">Ανατομία ενός URL</title>
+        <desc id="11-url-anatomy-desc">Το URL https://www.example.co.uk:443/blog/article/search?docid=720&amp;hl=en#dayone χωρισμένο στα μέρη του: scheme, host, port, path, query και fragment.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+        <text x="57.6" y="56" fill="#2d3142" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="24" font-weight="400" text-anchor="start">https://</text>
+        <path d="M 60.6 68 V 76 H 169.8 V 68" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="115.2" y1="76" x2="115.2" y2="84" stroke="#4f5d75" stroke-width="1"/>
+        <text x="115.2" y="108" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">scheme</text>
+        <text x="172.8" y="56" fill="#2e5aa8" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="24" font-weight="400" text-anchor="start">www.example.co.uk</text>
+        <path d="M 175.8 68 V 76 H 414.6 V 68" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="295.2" y1="76" x2="295.2" y2="84" stroke="#4f5d75" stroke-width="1"/>
+        <text x="295.2" y="108" fill="#2e5aa8" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">host</text>
+        <text x="417.6" y="56" fill="#2d3142" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="24" font-weight="400" text-anchor="start">:443</text>
+        <path d="M 420.6 68 V 76 H 472.2 V 68" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="446.4" y1="76" x2="446.4" y2="84" stroke="#4f5d75" stroke-width="1"/>
+        <text x="446.4" y="108" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">port</text>
+        <text x="475.2" y="56" fill="#2e5aa8" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="24" font-weight="400" text-anchor="start">/blog/article/search</text>
+        <path d="M 478.2 68 V 76 H 760.2 V 68" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="619.2" y1="76" x2="619.2" y2="84" stroke="#4f5d75" stroke-width="1"/>
+        <text x="619.2" y="108" fill="#2e5aa8" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">path</text>
+        <text x="763.2" y="56" fill="#2d3142" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="24" font-weight="400" text-anchor="start">?docid=720&amp;hl=en</text>
+        <path d="M 766.2 68 V 76 H 990.6 V 68" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="878.4" y1="76" x2="878.4" y2="84" stroke="#4f5d75" stroke-width="1"/>
+        <text x="878.4" y="108" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">query</text>
+        <text x="993.6" y="56" fill="#2e5aa8" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="24" font-weight="400" text-anchor="start">#dayone</text>
+        <path d="M 996.6 68 V 76 H 1091.4 V 68" fill="none" stroke="#4f5d75" stroke-width="1"/>
+        <line x1="1044.0" y1="76" x2="1044.0" y2="84" stroke="#4f5d75" stroke-width="1"/>
+        <text x="1044.0" y="108" fill="#2e5aa8" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">fragment</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

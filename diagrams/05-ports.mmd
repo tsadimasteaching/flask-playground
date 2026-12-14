@@ -1,0 +1,12 @@
+flowchart LR
+    C1[browser] -->|"203.0.113.10:443"| OS
+    C2[email client] -->|"203.0.113.10:25"| OS
+    C3[terminal] -->|"203.0.113.10:22"| OS
+    C4[Flask app] -->|"203.0.113.10:3306"| OS
+    subgraph SRV["Server 203.0.113.10"]
+        OS{{λειτουργικό σύστημα}}
+        OS -->|443| W[web server]
+        OS -->|25| M[mail server]
+        OS -->|22| S[SSH]
+        OS -->|3306| DB[(MySQL)]
+    end

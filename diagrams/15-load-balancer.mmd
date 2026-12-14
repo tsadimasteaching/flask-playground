@@ -1,0 +1,9 @@
+flowchart LR
+    u1[client] --> NET((Internet))
+    u2[client] --> NET
+    u3[client] --> NET
+    NET --> LB{{Load balancer}}
+    LB --> S1[server 1]
+    LB --> S2[server 2]
+    LB --> S3[server 3]
+    LB -.-x S4["server 4 (εκτός λειτουργίας)"]

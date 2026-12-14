@@ -1,0 +1,6 @@
+flowchart LR
+    U1[χρήστης] --> WS
+    U2[χρήστης] --> WS
+    U3[χρήστης] --> WS
+    WS["Web server<br/>Nginx, Apache"] <-->|HTTP| WSGI["WSGI server<br/>Gunicorn, uWSGI,<br/>mod_wsgi, Waitress"]
+    WSGI <-->|"WSGI: καλεί app(environ, start_response)"| APP["Python εφαρμογή<br/>Flask, Django<br/>(ένα callable)"]

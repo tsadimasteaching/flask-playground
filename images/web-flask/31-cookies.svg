@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="640" height="720" viewBox="0 0 640 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="31-cookies-title 31-cookies-desc" id="d-31-cookies-root">
+        <title id="31-cookies-title">Cookies: μνήμη πάνω στο stateless HTTP</title>
+        <desc id="31-cookies-desc">Ο server στέλνει Set-Cookie μετά το login, ο browser το αποθηκεύει και το στέλνει πίσω με το header Cookie σε κάθε επόμενο request, οπότε ο server αναγνωρίζει τον χρήστη.</desc>
+        <defs>
+      <style>#d-31-cookies-root { --color-paper:   #fdfcfa;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #c8470d;
+      --font-sans:     'Noto Sans', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'Noto Sans Mono', ui-monospace, monospace; }
+      #d-31-cookies-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d-31-cookies-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-31-cookies-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="d-31-cookies-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="d-31-cookies-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="d-31-cookies-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+<line x1="160" y1="120" x2="160" y2="640" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.30"/>
+<line x1="480" y1="120" x2="480" y2="640" stroke="#2d3142" stroke-width="1" stroke-dasharray="3,3" stroke-opacity="0.30"/>
+<rect x="476" y="200" width="8" height="80" fill="#2d3142" stroke="#4f5d75" stroke-width="0.8" fill-opacity="0.06"/>
+<rect x="476" y="440" width="8" height="160" fill="#2d3142" stroke="#4f5d75" stroke-width="0.8" fill-opacity="0.06"/>
+<line x1="160" y1="200" x2="476" y2="200" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#d-31-cookies-arrow-link)"/>
+<rect x="274" y="176" width="92" height="16" rx="2" fill="#fdfcfa"/>
+<text x="320" y="188" fill="#2e5aa8" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">POST /login</text>
+<rect x="222" y="208" width="196" height="16" rx="2" fill="#fdfcfa"/>
+<text x="320" y="220" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">username=maria&amp;password=…</text>
+<line x1="476" y1="280" x2="160" y2="280" stroke="#c8470d" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d-31-cookies-arrow-accent)"/>
+<rect x="242" y="256" width="156" height="16" rx="2" fill="#fdfcfa"/>
+<text x="320" y="268" fill="#c8470d" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">302 Found → /profile</text>
+<rect x="216" y="288" width="208" height="16" rx="2" fill="#fdfcfa"/>
+<text x="320" y="300" fill="#c8470d" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">Set-Cookie: session=eyJ1c2…</text>
+<line x1="160" y1="440" x2="476" y2="440" stroke="#2e5aa8" stroke-width="1.4" marker-end="url(#d-31-cookies-arrow-link)"/>
+<rect x="270" y="416" width="100" height="16" rx="2" fill="#fdfcfa"/>
+<text x="320" y="428" fill="#2e5aa8" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">GET /profile</text>
+<rect x="230" y="448" width="180" height="16" rx="2" fill="#fdfcfa"/>
+<text x="320" y="460" fill="#c8470d" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">Cookie: session=eyJ1c2…</text>
+<path d="M476,488 H452 Q444,488 444,496 V520 Q444,528 452,528 H476" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-31-cookies-arrow)"/>
+<text x="432" y="504" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="end">διαβάζει το cookie:</text>
+<text x="432" y="522" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="end">ξέρει ότι είναι η maria</text>
+<line x1="476" y1="600" x2="160" y2="600" stroke="#4f5d75" stroke-width="1.4" stroke-dasharray="5,4" marker-end="url(#d-31-cookies-arrow)"/>
+<rect x="294" y="576" width="52" height="16" rx="2" fill="#fdfcfa"/>
+<text x="320" y="588" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">200 OK</text>
+<rect x="258" y="608" width="124" height="16" rx="2" fill="#fdfcfa"/>
+<text x="320" y="620" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">Γεια σου, maria!</text>
+<rect x="76" y="336" width="168" height="48" rx="4" fill="#fdfcfa"/>
+<rect x="76" y="336" width="168" height="48" rx="4" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+<text x="160" y="356" fill="#2d3142" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">αποθηκεύει το cookie</text>
+<text x="160" y="374" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">για το hua.gr</text>
+<text x="320" y="680" fill="#4f5d75" font-size="14" font-style="italic" font-family="'Noto Serif', serif" text-anchor="middle">κάθε επόμενο request κουβαλά το cookie</text>
+<rect x="64" y="56" width="192" height="64" rx="6" fill="#fdfcfa"/><rect x="64" y="56" width="192" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+<text x="160" y="93" fill="#2d3142" font-size="16" font-weight="600" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">Browser</text>
+<rect x="384" y="56" width="192" height="64" rx="6" fill="#fdfcfa"/><rect x="384" y="56" width="192" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+<text x="480" y="84" fill="#2d3142" font-size="16" font-weight="600" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">Flask server</text>
+<text x="480" y="103" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">hua.gr</text>
+      </svg>

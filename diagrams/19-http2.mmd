@@ -1,0 +1,18 @@
+sequenceDiagram
+    participant B as Browser
+    participant S as Server
+    Note over B,S: HTTP/1.1 - ένα request τη φορά ανά σύνδεση, οπότε ο browser ανοίγει πολλές
+    B->>S: σύνδεση 1 - GET /jquery.js
+    B->>S: σύνδεση 2 - GET /style.css
+    B->>S: σύνδεση 3 - GET /image.png
+    S-->>B: σύνδεση 1 - jquery.js
+    S-->>B: σύνδεση 2 - style.css
+    S-->>B: σύνδεση 3 - image.png
+    Note over B,S: HTTP/2 - μία σύνδεση, πολλά streams ταυτόχρονα
+    B->>S: stream 1 HEADERS (GET /jquery.js)
+    B->>S: stream 3 HEADERS (GET /style.css)
+    B->>S: stream 5 HEADERS (GET /image.png)
+    S-->>B: stream 3 DATA
+    S-->>B: stream 1 DATA
+    S-->>B: stream 5 DATA
+    S-->>B: stream 1 DATA (συνέχεια)

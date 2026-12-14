@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1100" height="112" viewBox="0 0 1100 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="20-base64-title 20-base64-desc" id="d-20-base64-root">
+        <title id="20-base64-title">Κωδικοποίηση του Hi σε Base64</title>
+        <desc id="20-base64-desc">Το κείμενο Hi γίνεται δύο bytes, τα bits χωρίζονται σε ομάδες των 6 με δύο μηδενικά συμπλήρωμα, οι ομάδες δίνουν τις τιμές 18, 6, 36 και το αποτέλεσμα είναι SGk=.</desc>
+        <defs>
+      <style>#d-20-base64-root { --color-paper: #fdfcfa;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-accent: #c8470d;
+      --font-sans: 'Noto Sans', system-ui, sans-serif;
+      --font-serif: 'Noto Serif', serif;
+      --font-mono: 'Noto Sans Mono', ui-monospace, monospace; }
+      #d-20-base64-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d-20-base64-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-20-base64-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="d-20-base64-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="d-20-base64-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="d-20-base64-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+        <line x1="148" y1="56" x2="206" y2="56" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-20-base64-arrow)"/>
+        <line x1="408" y1="56" x2="466" y2="56" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-20-base64-arrow)"/>
+        <line x1="700" y1="56" x2="758" y2="56" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-20-base64-arrow)"/>
+        <line x1="892" y1="56" x2="950" y2="56" stroke="#c8470d" stroke-width="1.2" marker-end="url(#d-20-base64-arrow-accent)"/>
+        <rect x="28" y="24" width="120" height="64" rx="6" fill="#fdfcfa"/><rect x="28" y="24" width="120" height="64" rx="6" fill="#4f5d75" stroke="#5a6580" stroke-width="1" fill-opacity="0.10"/>
+        <text x="88" y="48" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#5a6580" text-anchor="middle">κείμενο</text>
+        <text x="88" y="72" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">Hi</text>
+        <rect x="208" y="24" width="200" height="64" rx="6" fill="#fdfcfa"/><rect x="208" y="24" width="200" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="308" y="48" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#5a6580" text-anchor="middle">bytes</text>
+        <text x="308" y="72" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">01001000 01101001</text>
+        <rect x="468" y="24" width="232" height="64" rx="6" fill="#fdfcfa"/><rect x="468" y="24" width="232" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="584" y="48" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#5a6580" text-anchor="middle">ομάδες των 6 bits</text>
+        <text x="584" y="72" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">010010 000110 1001<tspan fill="#c8470d">00</tspan></text>
+        <rect x="760" y="24" width="132" height="64" rx="6" fill="#fdfcfa"/><rect x="760" y="24" width="132" height="64" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="826" y="48" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#5a6580" text-anchor="middle">τιμές</text>
+        <text x="826" y="72" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">18, 6, 36</text>
+        <rect x="952" y="24" width="120" height="64" rx="6" fill="#fdfcfa"/><rect x="952" y="24" width="120" height="64" rx="6" fill="#e8590c" stroke="#c8470d" stroke-width="1" fill-opacity="0.10"/>
+        <text x="1012" y="48" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" fill="#c8470d" text-anchor="middle">Base64</text>
+        <text x="1012" y="72" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">SGk=</text>
+      </svg>

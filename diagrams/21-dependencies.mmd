@@ -1,0 +1,12 @@
+flowchart LR
+    APP(["η εφαρμογή μας"]) ==>|direct| FLASK[Flask]
+    APP ==>|direct| PYMYSQL[PyMySQL]
+    FLASK -->|direct για το Flask| WZ[Werkzeug]
+    FLASK --> J2[Jinja2]
+    FLASK --> ITS[itsdangerous]
+    FLASK --> CLICK[click]
+    FLASK --> BL[blinker]
+    J2 --> MS[MarkupSafe]
+    WZ --> MS
+    APP -.->|transitive| WZ
+    APP -.->|transitive| MS

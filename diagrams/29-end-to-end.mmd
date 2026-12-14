@@ -1,0 +1,22 @@
+sequenceDiagram
+    autonumber
+    participant B as Browser
+    participant DNS as DNS resolver
+    participant NG as Nginx (443)
+    participant GU as Gunicorn (8000)
+    participant FL as Flask route /users
+    participant DB as MySQL (3306)
+    B->>DNS: IP του app.example.gr;
+    DNS-->>B: 203.0.113.10
+    B->>NG: TCP σύνδεση από ephemeral port στη 443, TLS handshake
+    B->>NG: GET /users HTTP/2
+    NG->>GU: reverse proxy - GET /users
+    GU->>FL: WSGI - app(environ, start_response)
+    FL->>DB: SELECT ... FROM users
+    DB-->>FL: rows
+    FL->>FL: render_template('users.html', users=...)
+    FL-->>GU: 200 OK, text/html
+    GU-->>NG: 200 OK
+    NG-->>B: 200 OK (συμπιεσμένο με gzip)
+    B->>NG: GET /static/style.css
+    NG-->>B: 200 OK (το σερβίρει ο Nginx, χωρίς Flask)

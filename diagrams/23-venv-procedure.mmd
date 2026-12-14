@@ -1,0 +1,8 @@
+flowchart TB
+    A["<b>1. Δημιουργία</b><br/>python3 -m venv .venv"] --> B["<b>2. Ενεργοποίηση</b><br/>source .venv/bin/activate<br/>(Windows: .venv\Scripts\activate)"]
+    B --> C["<b>3. Εγκατάσταση</b><br/>pip install flask"]
+    C --> D["<b>4. Λίστα</b><br/>pip list"]
+    D --> E["<b>5. Αποθήκευση</b><br/>pip freeze -l > requirements.txt"]
+    E --> F["<b>6. Δουλειά στο project</b><br/>flask --app main run --debug"]
+    F --> G["<b>7. Απενεργοποίηση</b><br/>deactivate"]
+    G -.->|την επόμενη φορά| B

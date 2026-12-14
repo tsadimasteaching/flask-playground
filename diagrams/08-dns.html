@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DNS: από το όνομα στην IP</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #fdfcfa;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #c8470d;
+      --font-sans:     'Noto Sans', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'Noto Sans Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1200px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 744px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Sequence · DNS</p>
+    <h1>DNS: από το όνομα στην IP</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 744 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="08-dns-title 08-dns-desc">
+        <title id="08-dns-title">Επίλυση του www.hua.gr μέσω DNS</title>
+        <desc id="08-dns-desc">Ο browser ρωτά τον DNS resolver την IP του www.hua.gr· αν δεν την έχει στην cache, ο resolver ρωτά διαδοχικά τον root server, τον server του .gr και τον authoritative server του hua.gr, και επιστρέφει την IP.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+        <line x1="96" y1="112" x2="96" y2="672" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="260" y1="112" x2="260" y2="672" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="424" y1="112" x2="424" y2="672" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="528" y1="112" x2="528" y2="672" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <line x1="656" y1="112" x2="656" y2="672" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="3,3"/>
+        <rect x="48" y="184" width="664" height="440" rx="4" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <rect x="48" y="184" width="40" height="16" rx="2" fill="#fdfcfa" stroke="rgba(45,49,66,0.22)" stroke-width="1"/>
+        <text x="68" y="196" fill="#4f5d75" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="8" font-weight="500" text-anchor="middle" letter-spacing="0.14em">ALT</text>
+        <rect x="104" y="204" width="160" height="18" rx="2" fill="#f9f8f6"/>
+        <text x="108" y="217" fill="#4f5d75" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="start">[το έχει στην cache]</text>
+        <line x1="56" y1="308" x2="704" y2="308" stroke="rgba(45,49,66,0.20)" stroke-width="1" stroke-dasharray="4,3"/>
+        <rect x="104" y="316" width="112" height="18" rx="2" fill="#f9f8f6"/>
+        <text x="108" y="329" fill="#4f5d75" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="start">[δεν το έχει]</text>
+        <rect x="256" y="168" width="8" height="436" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <rect x="420" y="336" width="8" height="56" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <rect x="524" y="424" width="8" height="52" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <rect x="652" y="508" width="8" height="32" fill="rgba(45,49,66,0.06)" stroke="#4f5d75" stroke-width="0.8"/>
+        <line x1="96" y1="168" x2="256" y2="168" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="120" y="124" width="116" height="36" rx="2" fill="#fdfcfa"/>
+        <text x="178" y="138" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">Ποια IP έχει</text>
+        <text x="178" y="156" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">το www.hua.gr;</text>
+        <line x1="256" y1="276" x2="96" y2="276" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="116" y="232" width="124" height="36" rx="2" fill="#f9f8f6"/>
+        <text x="178" y="246" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">η IP</text>
+        <text x="178" y="264" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">(από την cache)</text>
+        <line x1="264" y1="336" x2="420" y2="336" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="294" y="310" width="96" height="18" rx="2" fill="#f9f8f6"/>
+        <text x="342" y="324" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">www.hua.gr;</text>
+        <line x1="420" y1="392" x2="264" y2="392" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="272" y="348" width="140" height="36" rx="2" fill="#f9f8f6"/>
+        <text x="342" y="362" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">ρώτα τους servers</text>
+        <text x="342" y="380" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">του .gr</text>
+        <line x1="264" y1="424" x2="524" y2="424" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="294" y="398" width="96" height="18" rx="2" fill="#f9f8f6"/>
+        <text x="342" y="412" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">www.hua.gr;</text>
+        <line x1="524" y1="476" x2="264" y2="476" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="272" y="432" width="140" height="36" rx="2" fill="#f9f8f6"/>
+        <text x="342" y="446" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">ρώτα τους servers</text>
+        <text x="342" y="464" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">του hua.gr</text>
+        <line x1="264" y1="508" x2="652" y2="508" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#arrow)"/>
+        <rect x="294" y="482" width="96" height="18" rx="2" fill="#f9f8f6"/>
+        <text x="342" y="496" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">www.hua.gr;</text>
+        <line x1="652" y1="540" x2="264" y2="540" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+        <rect x="294" y="514" width="96" height="18" rx="2" fill="#f9f8f6"/>
+        <text x="342" y="528" fill="#5a6580" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">195.130.x.x</text>
+        <rect x="272" y="556" width="352" height="24" rx="2" fill="#f9f8f6"/>
+        <text x="276" y="573" fill="#4f5d75" font-family="'Noto Serif', serif" font-size="16" font-weight="400" text-anchor="start" font-style="italic">την κρατά στην cache για λίγο (TTL)</text>
+        <line x1="256" y1="604" x2="96" y2="604" stroke="#c8470d" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+        <rect x="130" y="578" width="96" height="18" rx="2" fill="#f9f8f6"/>
+        <text x="178" y="592" fill="#c8470d" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" font-weight="400" text-anchor="middle">195.130.x.x</text>
+        <rect x="88" y="636" width="288" height="24" rx="2" fill="#fdfcfa"/>
+        <text x="92" y="653" fill="#2d3142" font-family="'Noto Serif', serif" font-size="16" font-weight="400" text-anchor="start" font-style="italic">τώρα ανοίγει σύνδεση TCP στην IP</text>
+        <rect x="32" y="32" width="128" height="80" rx="6" fill="#fdfcfa"/>
+<rect x="32" y="32" width="128" height="80" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+        <text x="96" y="78" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Browser / OS</text>
+        <rect x="192" y="32" width="136" height="80" rx="6" fill="#fdfcfa"/>
+<rect x="192" y="32" width="136" height="80" rx="6" fill="rgba(232,89,12,0.10)" stroke="#c8470d" stroke-width="1"/>
+        <text x="260" y="62" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">DNS resolver</text>
+        <text x="260" y="82" fill="#4f5d75" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle">του ISP ή του</text>
+        <text x="260" y="98" fill="#4f5d75" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle">πανεπιστημίου</text>
+        <rect x="384" y="32" width="80" height="80" rx="6" fill="#fdfcfa"/>
+<rect x="384" y="32" width="80" height="80" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="424" y="70" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">Root</text>
+        <text x="424" y="90" fill="#4f5d75" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle">server</text>
+        <rect x="488" y="32" width="80" height="80" rx="6" fill="#fdfcfa"/>
+<rect x="488" y="32" width="80" height="80" rx="6" fill="rgba(45,49,66,0.03)" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+        <text x="528" y="70" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">.gr</text>
+        <text x="528" y="90" fill="#4f5d75" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle">TLD server</text>
+        <rect x="600" y="32" width="112" height="80" rx="6" fill="#fdfcfa"/>
+<rect x="600" y="32" width="112" height="80" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+        <text x="656" y="70" fill="#2d3142" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" text-anchor="middle">hua.gr</text>
+        <text x="656" y="90" fill="#4f5d75" font-family="'Noto Sans', system-ui, sans-serif" font-size="12" font-weight="400" text-anchor="middle">authoritative</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

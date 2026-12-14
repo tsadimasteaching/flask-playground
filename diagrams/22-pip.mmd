@@ -1,0 +1,5 @@
+flowchart LR
+    PIP["pip install flask"] -->|"1. ψάχνει"| PYPI[("PyPI<br/>pypi.org")]
+    PYPI -->|"2. κατεβάζει wheel (.whl)"| PIP
+    PIP -->|"3. λύνει εξαρτήσεις"| DEPS["Werkzeug, Jinja2, ..."]
+    PIP -->|"4. εγκαθιστά στο"| SP[".venv/lib/.../site-packages"]

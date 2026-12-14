@@ -1,0 +1,12 @@
+sequenceDiagram
+    participant B as Browser
+    participant S as Server
+    B->>S: GET / HTTP/1.1 + headers (Host, Accept-Language...)
+    S-->>B: HTTP/1.1 200 OK + headers (Content-Type...) + HTML
+    Note over B: διαβάζει το HTML, βρίσκει CSS, εικόνες, scripts
+    B->>S: GET /style.css
+    S-->>B: 200 OK (text/css)
+    B->>S: GET /logo.png
+    S-->>B: 200 OK (image/png)
+    B->>S: GET /favicon.ico
+    S-->>B: 404 Not Found

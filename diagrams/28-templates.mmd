@@ -1,0 +1,4 @@
+flowchart LR
+    V["view function<br/>render_template('index.html', title=..., users=...)"] --> J{{Jinja2}}
+    T[["templates/index.html<br/>{{ title }}, {% for %}"]] --> J
+    J --> H["τελικό HTML"] --> R["response<br/>text/html"]

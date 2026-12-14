@@ -1,0 +1,8 @@
+flowchart LR
+    B[browser] -->|request| NG["<b>Nginx</b><br/>web server<br/>+ reverse proxy"]
+    NG -->|reverse proxy| GU["<b>Gunicorn</b><br/>WSGI application server<br/>(πολλοί workers)"]
+    GU -.->|χρησιμοποιεί| FL["<b>Flask</b><br/>framework<br/>+ ο κώδικάς μας"]
+    FL <--> DB[(MySQL)]
+    GU -->|response| NG
+    NG -->|response| B
+    NG -.->|στατικά αρχεία απευθείας| ST[["/static: CSS, JS, εικόνες"]]

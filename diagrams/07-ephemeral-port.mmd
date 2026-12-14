@@ -1,0 +1,7 @@
+sequenceDiagram
+    participant C as Client 10.10.1.148
+    participant S as Server 20.10.2.8
+    C->>S: src 10.10.1.148:24000 → dst 20.10.2.8:443 (request)
+    Note right of C: 24000 = ephemeral port, το διάλεξε το OS
+    S-->>C: src 20.10.2.8:443 → dst 10.10.1.148:24000 (response)
+    Note left of S: ο server απαντά στη θύρα από την οποία ήρθε το request

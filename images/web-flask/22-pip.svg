@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="720" height="260" viewBox="0 0 720 260" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="22-pip-title 22-pip-desc" id="d-22-pip-root">
+        <title id="22-pip-title">Τι κάνει το pip install flask</title>
+        <desc id="22-pip-desc">Το pip ψάχνει το πακέτο στο PyPI, κατεβάζει το wheel, λύνει τις εξαρτήσεις του (Werkzeug, Jinja2 κ.ά.) και τα εγκαθιστά στο site-packages του virtual environment.</desc>
+        <defs>
+      <style>#d-22-pip-root { --color-paper: #fdfcfa;
+      --color-ink: #2d3142;
+      --color-muted: #4f5d75;
+      --color-accent: #c8470d;
+      --font-sans: 'Noto Sans', system-ui, sans-serif;
+      --font-serif: 'Noto Serif', serif;
+      --font-mono: 'Noto Sans Mono', ui-monospace, monospace; }
+      #d-22-pip-root { font-family: var(--font-sans); color: var(--color-ink); }
+      #d-22-pip-root .diagram-container { width: 100%; overflow-x: auto; }
+      @media print {
+#d-22-pip-root .diagram-container { overflow-x: visible; }
+}</style>
+          <marker id="d-22-pip-arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="d-22-pip-arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="d-22-pip-arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+        <path d="M 376 48 L 160 48" fill="none" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#d-22-pip-arrow-link)"/>
+        <path d="M 160 72 L 376 72" fill="none" stroke="#2e5aa8" stroke-width="1.2" stroke-dasharray="5,4" marker-end="url(#d-22-pip-arrow-link)"/>
+        <path d="M 426 92 L 426 172" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-22-pip-arrow)"/>
+        <path d="M 526 92 L 526 172" fill="none" stroke="#4f5d75" stroke-width="1.2" marker-end="url(#d-22-pip-arrow)"/>
+        <rect x="228" y="24" width="80" height="16" rx="2" fill="#fdfcfa"/><text x="268" y="36" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="middle">1. ψάχνει</text>
+        <rect x="168" y="80" width="200" height="16" rx="2" fill="#fdfcfa"/><text x="268" y="92" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="middle">2. κατεβάζει wheel (.whl)</text>
+        <rect x="262" y="124" width="156" height="16" rx="2" fill="#fdfcfa"/><text x="340.0" y="136" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="middle">3. λύνει εξαρτήσεις</text>
+        <rect x="534" y="124" width="132" height="16" rx="2" fill="#fdfcfa"/><text x="600.0" y="136" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="middle">4. εγκαθιστά στο</text>
+        <rect x="24" y="28" width="136" height="64" rx="6" fill="#fdfcfa"/><rect x="24" y="28" width="136" height="64" rx="6" fill="#2d3142" stroke="#2d3142" stroke-width="1" fill-opacity="0.03" stroke-opacity="0.30"/>
+        <text x="92" y="56" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">PyPI</text>
+        <text x="92" y="76" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#5a6580" text-anchor="middle">pypi.org</text>
+        <rect x="376" y="28" width="200" height="64" rx="6" fill="#fdfcfa"/><rect x="376" y="28" width="200" height="64" rx="6" fill="#e8590c" stroke="#c8470d" stroke-width="1" fill-opacity="0.10"/>
+        <text x="476" y="65" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">pip install flask</text>
+        <rect x="232" y="172" width="228" height="64" rx="6" fill="#fdfcfa"/><rect x="232" y="172" width="228" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <text x="346" y="210" font-family="'Noto Sans', system-ui, sans-serif" font-size="16" font-weight="600" fill="#2d3142" text-anchor="middle">Werkzeug, Jinja2, ...</text>
+        <rect x="476" y="172" width="228" height="64" rx="6" fill="#fdfcfa"/><rect x="476" y="172" width="228" height="64" rx="6" fill="#2d3142" stroke="#4f5d75" stroke-width="1" fill-opacity="0.05"/>
+        <text x="590" y="209" font-family="'Noto Sans Mono', ui-monospace, monospace" font-size="12" fill="#2d3142" text-anchor="middle">.venv/lib/.../site-packages</text>
+      </svg>

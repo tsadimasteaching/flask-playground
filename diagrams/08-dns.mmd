@@ -1,0 +1,20 @@
+sequenceDiagram
+    participant B as Browser / OS
+    participant R as DNS resolver (του ISP ή του πανεπιστημίου)
+    participant Root as Root server
+    participant TLD as Server για το .gr
+    participant A as Authoritative server του hua.gr
+    B->>R: Ποια IP έχει το www.hua.gr;
+    alt το έχει στην cache
+        R-->>B: η IP (από την cache)
+    else δεν το έχει
+        R->>Root: www.hua.gr;
+        Root-->>R: ρώτα τους servers του .gr
+        R->>TLD: www.hua.gr;
+        TLD-->>R: ρώτα τους servers του hua.gr
+        R->>A: www.hua.gr;
+        A-->>R: 195.130.x.x
+        Note over R: την κρατά στην cache για λίγο (TTL)
+        R-->>B: 195.130.x.x
+    end
+    Note over B: τώρα ανοίγει σύνδεση TCP στην IP

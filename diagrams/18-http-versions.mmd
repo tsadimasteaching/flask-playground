@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph H1["HTTP/1.1"]
+        direction TB
+        a1[HTTP/1.1] --> a2["TLS (προαιρετικό)"] --> a3[TCP]
+    end
+    subgraph H2["HTTP/2"]
+        direction TB
+        b1[HTTP/2] --> b2["TLS 1.2+"] --> b3[TCP]
+    end
+    subgraph H3["HTTP/3"]
+        direction TB
+        c1[HTTP/3] --> c2["QUIC (με TLS 1.3 μέσα)"] --> c3[UDP]
+    end
+    a3 --> IP["IPv4 / IPv6"]
+    b3 --> IP
+    c3 --> IP

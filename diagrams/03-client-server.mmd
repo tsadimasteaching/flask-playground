@@ -1,0 +1,6 @@
+sequenceDiagram
+    participant C as Client (browser)
+    participant S as Server
+    C->>S: Request (θέλω τη σελίδα /index.html)
+    S->>S: εκτέλεση λογικής, ανάγνωση βάσης
+    S-->>C: Response (HTML, CSS, εικόνες, JSON...)

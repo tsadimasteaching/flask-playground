@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Η εξέλιξη του HTTP</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #fdfcfa;
+      --color-ink:     #2d3142;
+      --color-muted:   #4f5d75;
+      --color-accent:  #c8470d;
+      --font-sans:     'Noto Sans', system-ui, sans-serif;
+      --font-serif:    'Noto Serif', serif;
+      --font-mono:     'Noto Sans Mono', ui-monospace, monospace;
+    }
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+    .frame { max-width: 1192px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+    svg { width: 100%; min-width: 1152px; display: block; }
+    @media print {
+      .diagram-container { overflow-x: visible; }
+      svg { min-width: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Timeline · Diagram Design</p>
+    <h1>Η εξέλιξη του HTTP</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1152 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="17-http-timeline-title 17-http-timeline-desc">
+        <title id="17-http-timeline-title">Η εξέλιξη του HTTP</title>
+        <desc id="17-http-timeline-desc">Χρονολόγιο του HTTP από το HTTP/0.9 του 1991, το HTTPS του 1994, τα HTTP/1.0 και HTTP/1.1 του 1996–1997, ως το HTTP/2 του 2015 και το HTTP/3 πάνω από QUIC το 2022.</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#fdfcfa"/>
+<line x1="82" y1="196" x2="508" y2="196" stroke="rgba(79,93,117,0.55)" stroke-width="1"/>
+<line x1="512" y1="196" x2="596" y2="196" stroke="rgba(79,93,117,0.55)" stroke-width="1" stroke-dasharray="2,4"/>
+<line x1="600" y1="196" x2="1086" y2="196" stroke="rgba(79,93,117,0.55)" stroke-width="1"/>
+<line x1="82" y1="190" x2="82" y2="202" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<line x1="1086" y1="190" x2="1086" y2="202" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="554" y="218" fill="#5a6580" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">1998–2014</text>
+<line x1="112" y1="148" x2="112" y2="196" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="112" y="72" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">1991</text>
+<text x="112" y="94" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">HTTP/0.9</text>
+<text x="112" y="114" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">μία γραμμή (GET /path),</text>
+<text x="112" y="130" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">μόνο αρχεία HTML</text>
+<circle cx="112" cy="196" r="4" fill="#2d3142"/>
+<line x1="292" y1="196" x2="292" y2="244" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="292" y="260" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">1994</text>
+<text x="292" y="282" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">HTTPS</text>
+<text x="292" y="302" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">η Netscape βάζει</text>
+<text x="292" y="318" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">το HTTP πάνω από SSL</text>
+<text x="292" y="334" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">(σήμερα TLS)</text>
+<circle cx="292" cy="196" r="4" fill="#2d3142"/>
+<line x1="412" y1="148" x2="412" y2="196" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="412" y="72" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">1996</text>
+<text x="412" y="94" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">HTTP/1.0</text>
+<text x="412" y="114" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">headers, έκδοση πρωτοκόλλου,</text>
+<text x="412" y="130" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">status codes, Content-Type</text>
+<circle cx="412" cy="196" r="4" fill="#2d3142"/>
+<line x1="472" y1="196" x2="472" y2="244" stroke="#c8470d" stroke-width="1"/>
+<text x="472" y="260" fill="#c8470d" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">1997</text>
+<text x="472" y="282" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">HTTP/1.1</text>
+<text x="472" y="302" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">persistent connections,</text>
+<text x="472" y="318" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">pipelining, Host,</text>
+<text x="472" y="334" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">Cache-Control</text>
+<circle cx="472" cy="196" r="6" fill="#c8470d"/>
+<line x1="636" y1="148" x2="636" y2="196" stroke="#c8470d" stroke-width="1"/>
+<text x="636" y="56" fill="#c8470d" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">2015</text>
+<text x="636" y="78" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">HTTP/2</text>
+<text x="636" y="98" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">από το SPDY της Google,</text>
+<text x="636" y="114" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">binary, multiplexing,</text>
+<text x="636" y="130" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">server push</text>
+<circle cx="636" cy="196" r="6" fill="#c8470d"/>
+<line x1="1056" y1="196" x2="1056" y2="244" stroke="rgba(45,49,66,0.30)" stroke-width="1"/>
+<text x="1056" y="260" fill="#4f5d75" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">2022</text>
+<text x="1056" y="282" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">HTTP/3</text>
+<text x="1056" y="302" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">πάνω από QUIC, που</text>
+<text x="1056" y="318" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">τρέχει σε UDP</text>
+<text x="1056" y="334" fill="#4f5d75" font-size="12" font-family="'Noto Sans', system-ui, sans-serif" text-anchor="middle">αντί για TCP</text>
+<circle cx="1056" cy="196" r="4" fill="#2d3142"/>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
