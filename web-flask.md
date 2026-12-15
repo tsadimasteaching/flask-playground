@@ -203,6 +203,8 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:   # TCP socket
 
 ---
 
+<!-- _class: small -->
+
 ## ARP
 
 ![bg right:55% fit](images/web-flask/09-arp.svg)
@@ -211,7 +213,11 @@ with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as srv:   # TCP socket
 
 Το **ARP (Address Resolution Protocol)** βρίσκει ποια MAC έχει μια IP, με **broadcast**: ρωτά *όλους* και απαντά μόνο ο σωστός.
 
-Ο πίνακας ARP: `ip neigh` (Linux), `arp -a` (Windows).
+Το κάνει και ο **router** στο τελευταίο βήμα: βρίσκει τη MAC του server από την IP του. Οι IP μένουν ίδιες σε όλη τη διαδρομή, οι MAC αλλάζουν σε κάθε hop.
+
+Στο **IPv6** δεν υπάρχει ARP: τη δουλειά την κάνει το **NDP** (Neighbor Discovery, πάνω σε ICMPv6), με multicast αντί για broadcast.
+
+Ο πίνακας γειτόνων: `ip neigh` (Linux), `arp -a` (Windows).
 
 ---
 
