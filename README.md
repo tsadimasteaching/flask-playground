@@ -352,6 +352,26 @@ def get_number(num):
 
 Άλλοι converters: `float`, `path` (string που περιέχει και `/`), `uuid`.
 
+### Από το URL στη συνάρτηση
+
+Τι γίνεται από τη στιγμή που γράφουμε <http://localhost:5000/hello/maria> στον browser μέχρι να κληθεί η
+`say_hello`; Κάθε κομμάτι του URL χρησιμοποιείται σε άλλο βήμα:
+
+![Το URL http://localhost:5000/hello/maria χωρίζεται σε scheme, host, port και path. Βήμα 1: το localhost γίνεται IP 127.0.0.1 από το αρχείο hosts του λειτουργικού (για ένα πραγματικό όνομα, όπως www.hua.gr, από DNS server). Βήμα 2: ο browser ανοίγει σύνδεση TCP στο 127.0.0.1:5000, όπου ακούει ο development server, και στέλνει GET /hello/maria. Βήμα 3: ο server δίνει το path στο app, που το συγκρίνει με τον πίνακα των routes· ταιριάζει με το /hello/<string:username> της say_hello, με username = 'maria'. Βήμα 4: το app καλεί say_hello(username='maria'), που επιστρέφει 'Hello maria', και αυτό φτάνει στον browser ως 200 OK.](images/url-to-function.svg)
+
+1. **Host → IP.** Το όνομα `localhost` μεταφράζεται σε διεύθυνση IP. Για το `localhost` η απάντηση είναι πάντα
+   `127.0.0.1` (ο ίδιος μας ο υπολογιστής) και τη δίνει το ίδιο το λειτουργικό. Για ένα πραγματικό όνομα, π.χ.
+   `www.hua.gr`, τη δίνει ένας **DNS server**.
+2. **IP + port → πρόγραμμα.** Η IP βρίσκει τον υπολογιστή και το port (`5000`) το πρόγραμμα μέσα σε αυτόν: τον
+   development server που ξεκίνησε το `flask run`. Ο browser ανοίγει σύνδεση και στέλνει `GET /hello/maria`.
+3. **Path → συνάρτηση.** Ο server δίνει το request στο `app`. Το `app` συγκρίνει το path με τα routes που
+   καταχώρισαν οι decorators `@app.route(...)`, με τη σειρά, μέχρι να βρει ένα που ταιριάζει. Το κομμάτι
+   `<string:username>` ταιριάζει με οτιδήποτε μέχρι το επόμενο `/`, εδώ το `maria`.
+4. **Κλήση.** Το `app` καλεί `say_hello(username='maria')` και ό,τι επιστρέψει γίνεται η απάντηση `200 OK`. Αν
+   κανένα route δεν ταιριάζει, καμία συνάρτηση δεν καλείται και η απάντηση είναι `404 Not Found`.
+
+Το Flask ασχολείται **μόνο** με τα βήματα 3 και 4: τα 1 και 2 τα κάνουν ο browser και το λειτουργικό.
+
 ---
 
 ## 4. HTML με templates (Jinja2)

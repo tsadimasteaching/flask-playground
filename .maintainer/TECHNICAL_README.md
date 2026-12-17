@@ -17,6 +17,7 @@
 | `images/web-flask/*.svg` | τα διαγράμματα όπως τα δείχνει η παρουσίαση (παράγονται από τα `.html`) | μόνο μέσω `render.sh` |
 | `images/virtualenv.svg` | το διάγραμμα των virtual environments στο README | γραμμένο με το χέρι, επεξεργάζεται απευθείας |
 | `images/flask-app.svg` | το διάγραμμα του αντικειμένου `app` στο README (ενότητα 2), στο στυλ hua-flask | γραμμένο με το χέρι, επεξεργάζεται απευθείας |
+| `images/url-to-function.svg` | από το URL στη συνάρτηση (host → IP → server → route) στο README (ενότητα 3), στο στυλ hua-flask | γραμμένο με το χέρι, επεξεργάζεται απευθείας |
 
 Τα SVG στο `images/` είναι committed, ώστε η παρουσίαση και το README να φαίνονται αμέσως μετά το clone, χωρίς build.
 
