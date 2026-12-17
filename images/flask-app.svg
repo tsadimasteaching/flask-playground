@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 428" width="1000" height="428" role="img" aria-labelledby="flask-app-title flask-app-desc">
+  <title id="flask-app-title">Το αντικείμενο app και ο server που το σερβίρει</title>
+  <desc id="flask-app-desc">Ο browser στέλνει HTTP request GET / στον development server που ξεκίνησε το flask --app main run στη θύρα 5000. Ο server καλεί το αντικείμενο app μέσω WSGI. Το app κρατάει τον πίνακα των routes, το app.config και το app.logger. Βρίσκει ότι το / αντιστοιχεί στη συνάρτηση hello, την καλεί, και η επιστροφή 'Hello World!' γυρίζει μέσω του server στον browser ως HTTP response 200 OK. Στην παραγωγή, το ίδιο app σερβίρεται από το Gunicorn με gunicorn main:app.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto-start-reverse"><polygon points="0 0, 8 3, 0 6" fill="#c8470d"/></marker>
+  </defs>
+  <rect width="100%" height="100%" fill="#fdfcfa"/>
+
+  <!-- ===== arrows: browser <-> server (HTTP) ===== -->
+  <line x1="156" y1="140" x2="236" y2="140" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+  <text x="196" y="132" fill="#2e5aa8" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">① GET /</text>
+  <line x1="236" y1="180" x2="156" y2="180" stroke="#2e5aa8" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+  <text x="196" y="200" fill="#2e5aa8" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">⑥ 200 OK</text>
+
+  <!-- ===== arrows: server <-> app (WSGI) ===== -->
+  <line x1="416" y1="140" x2="596" y2="140" stroke="#c8470d" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <text x="496" y="124" fill="#c8470d" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">② καλεί το app</text>
+  <text x="496" y="160" fill="#5a6580" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">(WSGI)</text>
+  <line x1="596" y1="180" x2="416" y2="180" stroke="#c8470d" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <text x="496" y="200" fill="#c8470d" font-size="12" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">⑤ 'Hello World!'</text>
+
+  <!-- ===== production: gunicorn -> app (dashed) ===== -->
+  <line x1="416" y1="316" x2="576" y2="316" stroke="#4f5d75" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#arrow)"/>
+  <text x="496" y="308" fill="#5a6580" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">το ίδιο app</text>
+
+  <!-- ===== browser ===== -->
+  <rect x="16" y="120" width="140" height="80" rx="6" fill="rgba(79,93,117,0.10)" stroke="#5a6580" stroke-width="1"/>
+  <text x="86" y="156" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Browser</text>
+  <text x="86" y="176" fill="#4f5d75" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">localhost:5000/</text>
+
+  <!-- ===== development server ===== -->
+  <text x="236" y="100" fill="#5a6580" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" letter-spacing="1.5">ΤΟ ΞΕΚΙΝΑΕΙ ΤΟ flask run</text>
+  <rect x="236" y="112" width="180" height="96" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="326" y="144" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Development</text>
+  <text x="326" y="164" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">server</text>
+  <text x="326" y="188" fill="#4f5d75" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">ακούει στη θύρα 5000</text>
+
+  <!-- ===== production server (optional) ===== -->
+  <text x="236" y="268" fill="#5a6580" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" letter-spacing="1.5">ΣΤΗΝ ΠΑΡΑΓΩΓΗ</text>
+  <rect x="236" y="280" width="180" height="72" rx="6" fill="rgba(45,49,66,0.02)" stroke="rgba(45,49,66,0.35)" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="326" y="310" fill="#2d3142" font-size="16" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600" text-anchor="middle">Gunicorn</text>
+  <text x="326" y="332" fill="#4f5d75" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">gunicorn main:app</text>
+
+  <!-- ===== the app object (focal) ===== -->
+  <rect x="576" y="24" width="400" height="344" rx="8" fill="rgba(232,89,12,0.06)" stroke="#c8470d" stroke-width="1.2"/>
+  <text x="596" y="52" fill="#c8470d" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" letter-spacing="1.5">ΤΟ ΑΝΤΙΚΕΙΜΕΝΟ app  (main.py)</text>
+  <text x="596" y="76" fill="#2d3142" font-size="15" font-family="'Noto Sans Mono', ui-monospace, monospace" font-weight="600">app = Flask(__name__)</text>
+
+  <!-- routes table -->
+  <rect x="596" y="92" width="360" height="132" rx="6" fill="#ffffff" stroke="#2d3142" stroke-width="1"/>
+  <text x="612" y="116" fill="#2d3142" font-size="14" font-family="'Noto Sans', system-ui, sans-serif" font-weight="600">Πίνακας routes</text>
+  <text x="940" y="116" fill="#4f5d75" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="end">από τα @app.route(...)</text>
+  <line x1="604" y1="124" x2="948" y2="124" stroke="rgba(45,49,66,0.12)" stroke-width="1"/>
+  <!-- matching row -->
+  <rect x="604" y="132" width="344" height="28" rx="4" fill="rgba(232,89,12,0.12)" stroke="#c8470d" stroke-width="1"/>
+  <text x="616" y="151" fill="#2d3142" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace">/</text>
+  <text x="780" y="151" fill="#4f5d75" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">→</text>
+  <text x="808" y="151" fill="#2d3142" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace" font-weight="600">hello()</text>
+  <text x="944" y="151" fill="#c8470d" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="end">③ ④</text>
+  <!-- other rows -->
+  <text x="616" y="183" fill="#4f5d75" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace">/hello/&lt;username&gt;</text>
+  <text x="780" y="183" fill="#4f5d75" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">→</text>
+  <text x="808" y="183" fill="#4f5d75" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace">say_hello()</text>
+  <text x="616" y="211" fill="#4f5d75" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace">/number/&lt;num&gt;</text>
+  <text x="780" y="211" fill="#4f5d75" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace" text-anchor="middle">→</text>
+  <text x="808" y="211" fill="#4f5d75" font-size="13" font-family="'Noto Sans Mono', ui-monospace, monospace">get_number()</text>
+
+  <!-- config -->
+  <rect x="596" y="240" width="360" height="52" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+  <text x="612" y="262" fill="#2d3142" font-size="14" font-family="'Noto Sans Mono', ui-monospace, monospace" font-weight="600">app.config</text>
+  <text x="612" y="281" fill="#4f5d75" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace">SECRET_KEY, στοιχεία βάσης, …</text>
+
+  <!-- logger -->
+  <rect x="596" y="304" width="360" height="48" rx="6" fill="rgba(45,49,66,0.05)" stroke="#4f5d75" stroke-width="1"/>
+  <text x="612" y="325" fill="#2d3142" font-size="14" font-family="'Noto Sans Mono', ui-monospace, monospace" font-weight="600">app.logger</text>
+  <text x="612" y="343" fill="#4f5d75" font-size="11" font-family="'Noto Sans Mono', ui-monospace, monospace">μηνύματα στο terminal</text>
+  <!-- legend for steps 3 and 4 -->
+  <text x="596" y="400" fill="#c8470d" font-size="12" font-family="'Noto Sans', system-ui, sans-serif">③ βρίσκει το route του URL</text>
+  <text x="780" y="400" fill="#c8470d" font-size="12" font-family="'Noto Sans', system-ui, sans-serif">④ καλεί τη συνάρτηση hello()</text>
+</svg>
